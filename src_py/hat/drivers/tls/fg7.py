@@ -9,7 +9,7 @@ from hat.drivers.tls import fg254
 class DataType(enum.Enum):
     ERROR = 1
     ADDITIONAL_ERROR = 14
-    NEGATIVE_ACKNOWLEDGEMENT = 16
+    NEGATIVE_ACKNOWLEDGMENT = 16
     TIME_STAMP = 30
 
 
@@ -54,7 +54,7 @@ def decode(data_type: DataType, data: util.Bytes) -> Data:
     if data_type == DataType.ADDITIONAL_ERROR:
         return fg254.decode(fg254.DataType.ERROR, data)
 
-    if data_type == DataType.NEGATIVE_ACKNOWLEDGEMENT:
+    if data_type == DataType.NEGATIVE_ACKNOWLEDGMENT:
         return fg254.decode(fg254.DataType.ERROR, data)
 
     if data_type == DataType.TIME_STAMP:

@@ -13,10 +13,16 @@ class Status(typing.NamedTuple):
     total_discharge_protection_not_waiting: bool
 
 
+class TransmissionProcedure(enum.Enum):
+    REQUEST = 0
+    PERIODIC = 1
+    ON_CHANGE = 2
+
+
 class DataType(enum.Enum):
     ERROR = 1
     ADDITIONAL_ERROR = 14
-    NEGATIVE_ACKNOWLEDGEMENT = 16
+    NEGATIVE_ACKNOWLEDGMENT = 16
     CHANNEL_CONTROL = 29
     TIME_STAMP = 30
     OPERATING_PARAMETERS = 32
@@ -48,8 +54,8 @@ TimeStampData: typing.TypeAlias = fg254.TimeStampData
 
 
 class OperatingParametersData(typing.NamedTuple):
-    acquisition_period_seconds: common.UInt16
-    transmission_procedure: common.UInt8
+    acquisition_period_length: common.UInt16
+    transmission_procedure: TransmissionProcedure
 
 
 GeographicalCharacteristicsData: typing.TypeAlias = fg254.GeographicalCharacteristicsData # NOQA
@@ -136,9 +142,9 @@ def encode(data: Data) -> util.Bytes:
         return fg254.encode(data)
 
     if isinstance(data, OperatingParametersData):
-        return bytes([data.acquisition_period_seconds & 0xFF,
-                      data.acquisition_period_seconds >> 8,
-                      data.transmission_procedure])
+        return bytes([data.acquisition_period_length & 0xFF,
+                      data.acquisition_period_length >> 8,
+                      data.transmission_procedure.value])
 
     if isinstance(data, GeographicalCharacteristicsData):
         return fg254.encode(data)
@@ -191,8 +197,8 @@ def decode(data_type: DataType, data: util.Bytes) -> Data:
     if data_type == DataType.ADDITIONAL_ERROR:
         return fg254.decode(fg254.DataType.ADDITIONAL_ERROR, data)
 
-    if data_type == DataType.NEGATIVE_ACKNOWLEDGEMENT:
-        return fg254.decode(fg254.DataType.NEGATIVE_ACKNOWLEDGEMENT, data)
+    if data_type == DataType.NEGATIVE_ACKNOWLEDGMENT:
+        return fg254.decode(fg254.DataType.NEGATIVE_ACKNOWLEDGMENT, data)
 
     if data_type == DataType.CHANNEL_CONTROL:
         return fg1.decode(fg1.DataType.CHANNEL_CONTROL, data)
@@ -201,11 +207,11 @@ def decode(data_type: DataType, data: util.Bytes) -> Data:
         return fg254.decode(fg254.DataType.TIME_STAMP, data)
 
     if data_type == DataType.OPERATING_PARAMETERS:
-        acquisition_period_seconds = (data[1] << 8) | data[0]
-        transmission_procedure = data[2]
+        acquisition_period_length= (data[1] << 8) | data[0]
+        transmission_procedure = TransmissionProcedure(data[2])
 
         return OperatingParametersData(
-                acquisition_period_seconds=acquisition_period_seconds,
+                acquisition_period_length=acquisition_period_length,
                 transmission_procedure=transmission_procedure)
 
     if data_type == DataType.GEOGRAPHICAL_CHARACTERISTICS:

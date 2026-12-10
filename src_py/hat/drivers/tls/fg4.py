@@ -40,7 +40,7 @@ class DataType(enum.Enum):
     DEFECTIVE_LAMPS = 3
     MALFUNCTIONING_TEXT_ITEMS = 4
     ADDITIONAL_ERROR = 14
-    NEGATIVE_ACKNOWLEDGEMENT = 16
+    NEGATIVE_ACKNOWLEDGMENT = 16
     OPERATING_MODE = 17
     RETRIEVAL_BUFFER_CONTENT = 20
     RETRIEVAL_CODE_DEFINITION = 21
@@ -377,8 +377,8 @@ def decode(data_type: DataType, data: util.Bytes) -> Data:
     if data_type == DataType.ADDITIONAL_ERROR:
         return fg254.decode(fg254.DataType.ADDITIONAL_ERROR, data)
 
-    if data_type == DataType.NEGATIVE_ACKNOWLEDGEMENT:
-        return fg254.decode(fg254.DataType.NEGATIVE_ACKNOWLEDGEMENT, data)
+    if data_type == DataType.NEGATIVE_ACKNOWLEDGMENT:
+        return fg254.decode(fg254.DataType.NEGATIVE_ACKNOWLEDGMENT, data)
 
     if data_type == DataType.OPERATING_MODE:
         mode = data[0]

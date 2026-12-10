@@ -32,11 +32,11 @@ class Route(typing.NamedTuple):
 class DataType(enum.Enum):
     ERROR = 1
     ADDITIONAL_ERROR = 14
-    NEGATIVE_ACKNOWLEDGEMENT = 16
+    NEGATIVE_ACKNOWLEDGMENT = 16
     INITIALIZATION = 17
     TIME_SYNCHRONISATION = 18
     COMMUNICATION_STATUS = 19
-    POSITIVE_ACKNOWLEDGEMENT = 28
+    POSITIVE_ACKNOWLEDGMENT = 28
     TIME_STAMP = 30
     STATIC_DEVICE_CHARACTERISTICS = 32
     DT_ASSIGNMENT = 33
@@ -274,7 +274,7 @@ def decode(data_type: DataType, data: util.Bytes) -> Data:
                                    error=error,
                                    manufacturer_error=manufacturer_error)
 
-    if data_type == DataType.NEGATIVE_ACKNOWLEDGEMENT:
+    if data_type == DataType.NEGATIVE_ACKNOWLEDGMENT:
         cause = data[0]
         manufacturer_code = data[1]
 

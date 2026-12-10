@@ -78,7 +78,7 @@ class PictureSequenceItem(typing.NamedTuple):
 
 
 class DataType(enum.Enum):
-    POSITIVE_ACKNOWLEDGEMENT = 28
+    POSITIVE_ACKNOWLEDGMENT = 28
     PICTURE = 133
     SYNCH = 135
     RESET = 136

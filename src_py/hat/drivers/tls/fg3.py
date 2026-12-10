@@ -17,7 +17,7 @@ class TransmissionProcedure(enum.Enum):
 class DataType(enum.Enum):
     ERROR = 1
     ADDITIONAL_ERROR = 14
-    NEGATIVE_ACKNOWLEDGEMENT = 16
+    NEGATIVE_ACKNOWLEDGMENT = 16
     CHANNEL_CONTROL = 29
     TIME_STAMP = 30
     OPERATING_PARAMETERS = 32
@@ -287,8 +287,8 @@ def decode(data_type: DataType, data: util.Bytes) -> Data:
     if data_type == DataType.ADDITIONAL_ERROR:
         return fg254.decode(fg254.DataType.ADDITIONAL_ERROR, data)
 
-    if data_type == DataType.NEGATIVE_ACKNOWLEDGEMENT:
-        return fg254.decode(fg254.DataType.NEGATIVE_ACKNOWLEDGEMENT, data)
+    if data_type == DataType.NEGATIVE_ACKNOWLEDGMENT:
+        return fg254.decode(fg254.DataType.NEGATIVE_ACKNOWLEDGMENT, data)
 
     if data_type == DataType.CHANNEL_CONTROL:
         return fg1.decode(fg1.DataType.CHANNEL_CONTROL, data)
