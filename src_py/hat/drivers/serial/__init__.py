@@ -7,7 +7,11 @@ from hat.drivers.serial.common import (ByteSize,
                                        Endpoint,
                                        endpoint_info_to_json)
 
-from hat.drivers.serial import py_serial
+try:
+    from hat.drivers.serial import py_serial
+
+except ImportError:
+    py_serial = None
 
 try:
     from hat.drivers.serial import native_serial
@@ -56,7 +60,15 @@ async def create(port: str,
             consecutive messages
 
     """
-    impl = native_serial or py_serial
+    if native_serial is not None:
+        impl = native_serial
+
+    elif py_serial is not None:
+        impl = py_serial
+
+    else:
+        raise Exception('serial implementation not available')
+
     return await impl.create(port=port,
                              name=name,
                              baudrate=baudrate,

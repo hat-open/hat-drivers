@@ -12,7 +12,6 @@ dependencies = [
     "hat-json ~=0.6.9",
     "hat-sbs ~=0.7.7",
     "hat-util ~=0.6.25",
-    "pyserial ~=3.5",
 ]
 classifiers = [
     "Programming Language :: Python :: 3"
@@ -28,6 +27,9 @@ Homepage = "https://hat-open.com"
 Repository = "https://github.com/hat-open/hat-drivers.git"
 Documentation = "https://hat-drivers.hat-open.com"
 
+[project.optional-dependencies]
+pyserial = ["pyserial ~=3.5"]
+
 [dependency-groups]
 run = [
     "aiohttp ~=3.14.3",
@@ -36,6 +38,9 @@ run = [
     "hat-json ~=0.6.9",
     "hat-sbs ~=0.7.7",
     "hat-util ~=0.6.25",
+]
+run-pyserial = [
+    {include-group = "run"},
     "pyserial ~=3.5",
 ]
 build = [
@@ -47,6 +52,7 @@ build = [
 ]
 dev = [
     {include-group = "run"},
+    {include-group = "run-pyserial"},
     {include-group = "build"},
 ]
 
