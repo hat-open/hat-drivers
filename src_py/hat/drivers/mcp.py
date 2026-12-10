@@ -14,7 +14,7 @@ class Tool(typing.NamedTuple):
     description: str | None
     input_schema: json.Object
     output_schema: json.Object | None
-    call_cb: aio.AsyncCallable[[json.Object | None], json.Object]
+    call_cb: aio.AsyncCallable[[json.Object | None], json.Data]
 
 
 class Server:
@@ -202,9 +202,6 @@ class Server:
             return {'content': [{'type': 'text',
                                  'text': str(e)}],
                     'isError': True}
-
-        if not isinstance(result, dict):
-            raise _McpInternalError()
 
         return {'content': [{'type': 'text',
                              'text': json.encode(result)}],
