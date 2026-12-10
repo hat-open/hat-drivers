@@ -11,6 +11,7 @@ Content
     tcp
     udp
     chatter
+    juggler
     tpkt
     cotp
     cosp

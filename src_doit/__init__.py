@@ -9,6 +9,9 @@ from hat import sbs
 from hat.doit.c import get_task_clang_format
 from hat.doit.docs import (build_sphinx,
                            build_pdoc)
+from hat.doit.js import (get_task_build_npm,
+                         ESLintConf,
+                         run_eslint)
 from hat.doit.py import (get_task_build_wheel,
                          get_task_run_pytest,
                          run_flake8,
@@ -20,6 +23,9 @@ from . import pymodules
 
 __all__ = ['task_clean_all',
            'task_build',
+           'task_build_py',
+           'task_build_js',
+           'task_build_ts',
            'task_check',
            'task_test',
            'task_docs',
@@ -28,11 +34,14 @@ __all__ = ['task_clean_all',
            'task_sbs',
            'task_peru',
            'task_format',
+           'task_node_modules',
            *pymodules.__all__]
 
 
-build_py_dir = common.build_dir / 'py'
 build_docs_dir = common.build_dir / 'docs'
+build_py_dir = common.build_dir / 'py'
+build_js_dir = common.build_dir / 'js'
+build_ts_dir = common.build_dir / 'ts'
 
 
 def task_clean_all():
@@ -49,6 +58,13 @@ def task_clean_all():
 
 def task_build():
     """Build"""
+    return {'actions': None,
+            'task_dep': ['build_py',
+                         'build_js']}
+
+
+def task_build_py():
+    """Build Python wheel"""
     return get_task_build_wheel(
         src_dir=common.src_py_dir,
         build_dir=build_py_dir,
@@ -62,10 +78,28 @@ def task_build():
                   'pymodules'])
 
 
+def task_build_js():
+    """Build JavaScript npm"""
+    return get_task_build_npm(src_dir=build_ts_dir,
+                              build_dir=build_js_dir,
+                              name='@hat-open/drivers',
+                              main=None,
+                              task_dep=['build_ts',
+                                        'node_modules'])
+
+
+def task_build_ts():
+    """Build TypeScript"""
+    return {'actions': ['npx tsc'],
+            'task_dep': ['node_modules']}
+
+
 def task_check():
     """Check with flake8"""
     return {'actions': [(run_flake8, [common.src_py_dir]),
-                        (run_flake8, [common.pytest_dir])]}
+                        (run_flake8, [common.pytest_dir]),
+                        (run_eslint, [common.src_js_dir, ESLintConf.TS])],
+            'task_dep': ['node_modules']}
 
 
 def task_test():
@@ -135,6 +169,11 @@ def task_format():
     """Format"""
     yield from get_task_clang_format([*Path('src_c').rglob('*.c'),
                                       *Path('src_c').rglob('*.h')])
+
+
+def task_node_modules():
+    """Install node_modules"""
+    return {'actions': ['npm install --silent --progress false']}
 
 
 def _get_subtask_asn1(src_paths, dst_path):

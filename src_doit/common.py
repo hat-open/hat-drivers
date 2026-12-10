@@ -15,6 +15,7 @@ schemas_json_dir = Path('schemas_json')
 schemas_sbs_dir = Path('schemas_sbs')
 src_c_dir = Path('src_c')
 src_py_dir = Path('src_py')
+src_js_dir = Path('src_js')
 
 pymodules_build_dir = build_dir / 'pymodules'
 

@@ -24,9 +24,9 @@ hat-mqtt-manager = "hat.drivers.mqtt.manager:main"
 hat-snmp-manager = "hat.drivers.snmp.manager.cli:main"
 
 [project.urls]
-Homepage = "http://hat-open.com"
+Homepage = "https://hat-open.com"
 Repository = "https://github.com/hat-open/hat-drivers.git"
-Documentation = "http://hat-drivers.hat-open.com"
+Documentation = "https://hat-drivers.hat-open.com"
 
 [dependency-groups]
 run = [
@@ -53,6 +53,9 @@ dev = [
 [build-system]
 requires = ["hat-doit ~=0.17.1"]
 build-backend = "hat.doit.pep517"
+
+[tool.hat-doit]
+build_wheel_task = "build_py"
 
 [tool.pytest.ini_options]
 testpaths = ["test_pytest"]

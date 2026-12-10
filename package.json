@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.1.1",
+    "@typescript-eslint/parser": "^7.1.1",
+    "eslint": "^8.57.0",
+    "typedoc": "^0.27.6",
+    "typescript": "^5.8.0"
+  },
+  "dependencies": {
+    "@hat-open/renderer": "^0.6.4",
+    "@hat-open/util": "^0.6.16"
+  }
+}

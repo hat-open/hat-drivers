@@ -1,6 +1,7 @@
 .. _online documentation: https://hat-drivers.hat-open.com
 .. _git repository: https://github.com/hat-open/hat-drivers.git
 .. _PyPI project: https://pypi.org/project/hat-drivers
+.. _npm package: https://www.npmjs.com/package/@hat-open/drivers
 .. _pydoit: https://pydoit.org
 .. _Hat Open: https://hat-open.com
 .. _Končar Digital: https://www.koncar.hr/en
@@ -15,18 +16,16 @@ For more information see:
 * `git repository`_
 
 
-Runtime requirements
---------------------
-
-* python >=3.10
-
-
 Install
 -------
 
-`hat-drivers` is available as `PyPI project`_::
+`hat-drivers` python library is available as `PyPI project`_::
 
     $ pip install hat-drivers
+
+`hat-drivers` JavaScript library is available as `npm package`_::
+
+    $ npm add @hat-open/drivers
 
 
 Build

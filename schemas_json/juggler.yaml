@@ -1,0 +1,57 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "hat-drivers://juggler.yaml"
+oneOf:
+    - $ref: "#/$defs/request"
+    - $ref: "#/$defs/response"
+    - $ref: "#/$defs/state"
+    - $ref: "#/$defs/notify"
+$defs:
+    request:
+        type: object
+        required:
+            - type
+            - id
+            - name
+            - data
+        properties:
+            type:
+                const: request
+            id:
+                type: integer
+            name:
+                type: string
+    response:
+        type: object
+        required:
+            - type
+            - id
+            - success
+            - data
+        properties:
+            type:
+                const: response
+            id:
+                type: integer
+            success:
+                type: boolean
+    state:
+        type: object
+        required:
+            - type
+            - diff
+        properties:
+            type:
+                const: state
+            diff:
+                type: array
+    notify:
+        type: object
+        required:
+            - type
+            - name
+            - data
+        properties:
+            type:
+                const: notify
+            name:
+                type: string

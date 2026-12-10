@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+        "target": "es2022",
+        "module": "es2022",
+        "outDir": "build/ts",
+        "allowJs": true,
+        "declaration": true,
+        "strict": true,
+        "moduleResolution": "node",
+        "rootDir": "src_js",
+        "esModuleInterop": true,
+        "erasableSyntaxOnly": true,
+        "verbatimModuleSyntax": true
+    },
+    "include": ["src_js/**/*"]
+}
