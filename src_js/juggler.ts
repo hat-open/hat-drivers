@@ -266,7 +266,7 @@ export class Connection extends EventTarget {
             } else if (dataType == '2') {
                 this._ws.send("3" + payload);
 
-            } else if (dataType == '3') {  // eslint-disable-line
+            } else if (dataType == '3') { // ignore
 
             } else {
                 throw new Error('unsupported data type');

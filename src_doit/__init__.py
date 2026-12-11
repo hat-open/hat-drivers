@@ -10,7 +10,6 @@ from hat.doit.c import get_task_clang_format
 from hat.doit.docs import (build_sphinx,
                            build_pdoc)
 from hat.doit.js import (get_task_build_npm,
-                         ESLintConf,
                          run_eslint)
 from hat.doit.py import (get_task_build_wheel,
                          get_task_run_pytest,
@@ -102,7 +101,7 @@ def task_check():
     """Check with flake8"""
     return {'actions': [(run_flake8, [common.src_py_dir]),
                         (run_flake8, [common.pytest_dir]),
-                        (run_eslint, [common.src_js_dir, ESLintConf.TS])],
+                        (run_eslint, [common.src_js_dir])],
             'task_dep': ['node_modules']}
 
 
