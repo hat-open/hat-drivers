@@ -80,10 +80,14 @@ def task_build_py():
 
 def task_build_js():
     """Build JavaScript npm"""
+    exports = {'./juggler': {'types': './juggler.d.ts',
+                             'default': './juggler.js'}}
+
     return get_task_build_npm(src_dir=build_ts_dir,
                               build_dir=build_js_dir,
                               name='@hat-open/drivers',
                               main=None,
+                              exports=exports,
                               task_dep=['build_ts',
                                         'node_modules'])
 
