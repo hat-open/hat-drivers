@@ -4,12 +4,12 @@ imports:
 
 git module hat-util:
     url: https://github.com/hat-open/hat-util
-    rev: c9871ef81d3c1f6939ad49989ca4114dae358727
+    rev: v0.6.26
     pick: src_c
 
 git module hat-sbs:
     url: https://github.com/hat-open/hat-sbs
-    rev: 5dfb5c9b62b792df510ac3306ad1e0ebab8c0031
+    rev: v0.7.10
     pick: src_c
     recursive: false
 

@@ -1,4 +1,5 @@
 import atexit
+import shutil
 import subprocess
 import time
 
@@ -7,6 +8,9 @@ import pytest
 
 @pytest.fixture
 def nullmodem(request, tmp_path):
+    if not shutil.which('socat'):
+        pytest.skip('socat not available')
+
     path1 = tmp_path / '1'
     path2 = tmp_path / '2'
     p = subprocess.Popen(['socat',
