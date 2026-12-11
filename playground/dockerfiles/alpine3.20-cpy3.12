@@ -1,6 +1,6 @@
 FROM python:3.12-alpine3.20 as base
 RUN apk update && \
-    apk add build-base git openssl openssl-dev jq
+    apk add build-base git openssl openssl-dev jq nodejs npm pandoc
 
 FROM base
 WORKDIR /hat

@@ -1,8 +1,8 @@
-FROM python:3.12-bullseye as base
+FROM python:3.12-bookworm as base
 RUN apt update -qy && \
     apt install -qy build-essential wget git \
                     libffi-dev lzma-dev libssl-dev libsqlite3-dev \
-                    jq
+                    jq nodejs npm pandoc
 
 FROM base
 WORKDIR /hat

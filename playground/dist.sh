@@ -18,10 +18,10 @@ for TARGET_PLATFORM in $TARGET_PLATFORMS; do
     cp $ROOT_PATH/build/py/*.whl $DIST_PATH
 done
 
-IMAGES="linux/amd64/build-hat-drivers:debian11-cpy3.12
+IMAGES="linux/amd64/build-hat-drivers:debian12-cpy3.12
         linux/amd64/build-hat-drivers:alpine3.20-cpy3.12
-        linux/arm64/v8/build-hat-drivers:debian11-cpy3.12
-        linux/arm/v7/build-hat-drivers:debian11-cpy3.12"
+        linux/arm64/v8/build-hat-drivers:debian12-cpy3.12
+        linux/arm/v7/build-hat-drivers:debian12-cpy3.12"
 
 for IMAGE in $IMAGES; do
     $PYTHON -m doit clean_all
