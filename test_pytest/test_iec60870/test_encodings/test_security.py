@@ -192,12 +192,12 @@ def assert_encode_decode(asdu_type, cause, asdu_address, io_element,
 
 @pytest.mark.parametrize(
     'association_id, value, cause, asdu_address, io_address, time',
-    zip(gen_association_ids(3),
-        gen_binary_counter_values(3),
-        gen_causes(3),
-        gen_asdu_address(3),
-        gen_io_address(3),
-        gen_times(3)))
+    list(zip(gen_association_ids(3),
+             gen_binary_counter_values(3),
+             gen_causes(3),
+             gen_asdu_address(3),
+             gen_io_address(3),
+             gen_times(3))))
 def test_s_it_tc(association_id, value, cause, asdu_address, io_address, time):
     asdu_type = security.AsduType.S_IT_TC
 
@@ -211,13 +211,13 @@ def test_s_it_tc(association_id, value, cause, asdu_address, io_address, time):
 
 @pytest.mark.parametrize(
     'seq_number, usr_number, mac_alg, reason, data, cause, asdu_address',
-    zip(gen_sequence_numbers(3),
-        gen_user_numbers(3),
-        gen_mac_alg(3),
-        gen_reason(3),
-        gen_bytes(3),
-        gen_causes(3),
-        gen_asdu_address(3)))
+    list(zip(gen_sequence_numbers(3),
+             gen_user_numbers(3),
+             gen_mac_alg(3),
+             gen_reason(3),
+             gen_bytes(3),
+             gen_causes(3),
+             gen_asdu_address(3))))
 def test_s_ch_na(seq_number, usr_number, mac_alg, reason, data, cause,
                  asdu_address):
     asdu_type = security.AsduType.S_CH_NA
@@ -233,11 +233,11 @@ def test_s_ch_na(seq_number, usr_number, mac_alg, reason, data, cause,
 
 @pytest.mark.parametrize(
     'seq_number, usr_number, mac_value, cause, asdu_address',
-    zip(gen_sequence_numbers(3),
-        gen_user_numbers(3),
-        gen_bytes(3),
-        gen_causes(3),
-        gen_asdu_address(3)))
+    list(zip(gen_sequence_numbers(3),
+             gen_user_numbers(3),
+             gen_bytes(3),
+             gen_causes(3),
+             gen_asdu_address(3))))
 def test_s_rp_na(seq_number, usr_number, mac_value, cause, asdu_address):
     asdu_type = security.AsduType.S_RP_NA
 
@@ -250,12 +250,12 @@ def test_s_rp_na(seq_number, usr_number, mac_value, cause, asdu_address):
 
 @pytest.mark.parametrize(
     'asdu_bytes, seq_number, usr_number, mac_value, cause, asdu_address',
-    zip(gen_asdu_bytes(3),
-        gen_sequence_numbers(3),
-        gen_user_numbers(3),
-        gen_bytes(3),
-        gen_causes(3),
-        gen_asdu_address(3)))
+    list(zip(gen_asdu_bytes(3),
+             gen_sequence_numbers(3),
+             gen_user_numbers(3),
+             gen_bytes(3),
+             gen_causes(3),
+             gen_asdu_address(3))))
 def test_s_ar_na(asdu_bytes, seq_number, usr_number, mac_value, cause,
                  asdu_address):
     asdu_type = security.AsduType.S_AR_NA
@@ -270,9 +270,9 @@ def test_s_ar_na(asdu_bytes, seq_number, usr_number, mac_value, cause,
 
 @pytest.mark.parametrize(
     'usr_number, cause, asdu_address',
-    zip(gen_user_numbers(3),
-        gen_causes(3),
-        gen_asdu_address(3)))
+    list(zip(gen_user_numbers(3),
+             gen_causes(3),
+             gen_asdu_address(3))))
 def test_s_kr_na(usr_number, cause, asdu_address):
     asdu_type = security.AsduType.S_KR_NA
 
@@ -284,15 +284,15 @@ def test_s_kr_na(usr_number, cause, asdu_address):
 @pytest.mark.parametrize(
     'seq_number, usr_number, key_wrap_alg, key_status, mac_alg, data, '
     'mac_value, cause, asdu_address',
-    zip(gen_sequence_numbers(8),
-        gen_user_numbers(8),
-        gen_key_wrap_algs(8),
-        gen_key_stats(8),
-        gen_mac_alg(8),
-        gen_bytes(8),
-        gen_bytes(8),
-        gen_causes(8),
-        gen_asdu_address(8)))
+    list(zip(gen_sequence_numbers(8),
+             gen_user_numbers(8),
+             gen_key_wrap_algs(8),
+             gen_key_stats(8),
+             gen_mac_alg(8),
+             gen_bytes(8),
+             gen_bytes(8),
+             gen_causes(8),
+             gen_asdu_address(8))))
 def test_s_ks_na(seq_number, usr_number, key_wrap_alg, key_status, mac_alg,
                  data, mac_value, cause, asdu_address):
     asdu_type = security.AsduType.S_KS_NA
@@ -310,11 +310,11 @@ def test_s_ks_na(seq_number, usr_number, key_wrap_alg, key_status, mac_alg,
 
 @pytest.mark.parametrize(
     'seq_number, usr_number, wrapped_key, cause, asdu_address',
-    zip(gen_sequence_numbers(3),
-        gen_user_numbers(3),
-        gen_bytes(3),
-        gen_causes(3),
-        gen_asdu_address(3)))
+    list(zip(gen_sequence_numbers(3),
+             gen_user_numbers(3),
+             gen_bytes(3),
+             gen_causes(3),
+             gen_asdu_address(3))))
 def test_s_kc_na(seq_number, usr_number, wrapped_key, cause, asdu_address):
     asdu_type = security.AsduType.S_KC_NA
 
@@ -328,15 +328,15 @@ def test_s_kc_na(seq_number, usr_number, wrapped_key, cause, asdu_address):
 @pytest.mark.parametrize(
     'chall_seq, key_ch_seq, usr_number, association_id, err_code, io_time, '
     'text, cause, asdu_address',
-    zip(gen_sequence_numbers(10),
-        gen_sequence_numbers(10),
-        gen_user_numbers(10),
-        gen_association_ids(10),
-        gen_err_codes(10),
-        gen_times(10),
-        gen_bytes(10),
-        gen_causes(10),
-        gen_asdu_address(10)))
+    list(zip(gen_sequence_numbers(10),
+             gen_sequence_numbers(10),
+             gen_user_numbers(10),
+             gen_association_ids(10),
+             gen_err_codes(10),
+             gen_times(10),
+             gen_bytes(10),
+             gen_causes(10),
+             gen_asdu_address(10))))
 def test_s_er_na(chall_seq, key_ch_seq, usr_number, association_id, err_code,
                  io_time, text, cause, asdu_address):
     asdu_type = security.AsduType.S_ER_NA
@@ -354,10 +354,10 @@ def test_s_er_na(chall_seq, key_ch_seq, usr_number, association_id, err_code,
 
 @pytest.mark.parametrize(
     'key_ch_method, data, cause, asdu_address',
-    zip(gen_key_change_methods(10),
-        gen_bytes(10),
-        gen_causes(10),
-        gen_asdu_address(10)))
+    list(zip(gen_key_change_methods(10),
+             gen_bytes(10),
+             gen_causes(10),
+             gen_asdu_address(10))))
 def test_s_uc_na_x(key_ch_method, data, cause, asdu_address):
     asdu_type = security.AsduType.S_UC_NA_X
 
@@ -370,16 +370,16 @@ def test_s_uc_na_x(key_ch_method, data, cause, asdu_address):
 @pytest.mark.parametrize(
     'key_ch_method, operation, sequence, role, role_expiry, name, public_key, '
     'certification, cause, asdu_address',
-    zip(gen_key_change_methods(3),
-        gen_operations(3),
-        gen_sequence_numbers(3),
-        gen_role(3),
-        gen_role_expiry(3),
-        gen_bytes(3),
-        gen_bytes(3),
-        gen_bytes(3),
-        gen_causes(3),
-        gen_asdu_address(3)))
+    list(zip(gen_key_change_methods(3),
+             gen_operations(3),
+             gen_sequence_numbers(3),
+             gen_role(3),
+             gen_role_expiry(3),
+             gen_bytes(3),
+             gen_bytes(3),
+             gen_bytes(3),
+             gen_causes(3),
+             gen_asdu_address(3))))
 def test_s_us_na(key_ch_method, operation, sequence, role, role_expiry, name,
                  public_key, certification, cause, asdu_address):
     asdu_type = security.AsduType.S_US_NA
@@ -398,11 +398,11 @@ def test_s_us_na(key_ch_method, operation, sequence, role, role_expiry, name,
 
 @pytest.mark.parametrize(
     'key_ch_method, name, data, cause, asdu_address',
-    zip(gen_key_change_methods(3),
-        gen_bytes(3),
-        gen_bytes(3),
-        gen_causes(3),
-        gen_asdu_address(3)))
+    list(zip(gen_key_change_methods(3),
+             gen_bytes(3),
+             gen_bytes(3),
+             gen_causes(3),
+             gen_asdu_address(3))))
 def test_s_uq_na(key_ch_method, name, data, cause, asdu_address):
     asdu_type = security.AsduType.S_UQ_NA
 
@@ -415,11 +415,11 @@ def test_s_uq_na(key_ch_method, name, data, cause, asdu_address):
 
 @pytest.mark.parametrize(
     'sequence_number, usr_number, data, cause, asdu_address',
-    zip(gen_sequence_numbers(3),
-        gen_user_numbers(3),
-        gen_bytes(3),
-        gen_causes(3),
-        gen_asdu_address(3)))
+    list(zip(gen_sequence_numbers(3),
+             gen_user_numbers(3),
+             gen_bytes(3),
+             gen_causes(3),
+             gen_asdu_address(3))))
 def test_s_ur_na(sequence_number, usr_number, data, cause, asdu_address):
     asdu_type = security.AsduType.S_UR_NA
 
@@ -432,12 +432,12 @@ def test_s_ur_na(sequence_number, usr_number, data, cause, asdu_address):
 
 @pytest.mark.parametrize(
     'sequence_number, usr_number, update_key, mac_bytes, cause, asdu_address',
-    zip(gen_sequence_numbers(3),
-        gen_user_numbers(3),
-        gen_bytes(3),
-        gen_bytes(3),
-        gen_causes(3),
-        gen_asdu_address(3)))
+    list(zip(gen_sequence_numbers(3),
+             gen_user_numbers(3),
+             gen_bytes(3),
+             gen_bytes(3),
+             gen_causes(3),
+             gen_asdu_address(3))))
 def test_s_uk_na(sequence_number, usr_number, update_key, mac_bytes,
                  cause, asdu_address):
     asdu_type = security.AsduType.S_UK_NA
@@ -452,12 +452,12 @@ def test_s_uk_na(sequence_number, usr_number, update_key, mac_bytes,
 
 @pytest.mark.parametrize(
     'sequence_number, usr_number, update_key, signature, cause, asdu_address',
-    zip(gen_sequence_numbers(3),
-        gen_user_numbers(3),
-        gen_bytes(3),
-        gen_bytes(3),
-        gen_causes(3),
-        gen_asdu_address(3)))
+    list(zip(gen_sequence_numbers(3),
+             gen_user_numbers(3),
+             gen_bytes(3),
+             gen_bytes(3),
+             gen_causes(3),
+             gen_asdu_address(3))))
 def test_s_ua_na(sequence_number, usr_number, update_key, signature,
                  cause, asdu_address):
     asdu_type = security.AsduType.S_UA_NA
@@ -472,9 +472,9 @@ def test_s_ua_na(sequence_number, usr_number, update_key, signature,
 
 @pytest.mark.parametrize(
     'mac_bytes, cause, asdu_address',
-    zip(gen_bytes(3),
-        gen_causes(3),
-        gen_asdu_address(3)))
+    list(zip(gen_bytes(3),
+             gen_causes(3),
+             gen_asdu_address(3))))
 def test_s_uc_na(mac_bytes, cause, asdu_address):
     asdu_type = security.AsduType.S_UC_NA
 

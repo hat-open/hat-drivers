@@ -178,7 +178,7 @@ def data_bytes_frames_received_log():
 
 
 @pytest.mark.parametrize("data_bytes, frames_received, logs",
-                         data_bytes_frames_received_log())
+                         list(data_bytes_frames_received_log()))
 async def test_endpoint_receive_noise(
         serial_mock_queue, data_bytes, frames_received, logs):
     my_endpoint = await endpoint.create(

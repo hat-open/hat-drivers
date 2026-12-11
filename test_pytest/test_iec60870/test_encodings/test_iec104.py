@@ -127,11 +127,11 @@ def assert_encode_decode(asdu_type, value, quality, cause, asdu,  io, time,
                                        iec104.AsduType.M_SP_TB])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io, time",
-    zip(gen_qualities(3, iec104.IndicationQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_qualities(3, iec104.IndicationQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_m_sp(asdu_type, value, quality, cause, asdu, io, time):
     assert_encode_decode(asdu_type, value, quality, cause, asdu, io, time)
 
@@ -141,11 +141,11 @@ def test_m_sp(asdu_type, value, quality, cause, asdu, io, time):
                                        iec104.AsduType.M_DP_TB])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io, time",
-    zip(gen_qualities(3, iec104.IndicationQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_qualities(3, iec104.IndicationQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_m_dp(asdu_type, value, quality, cause, asdu, io, time):
     assert_encode_decode(asdu_type, value, quality, cause, asdu,
                          io, time)
@@ -157,11 +157,11 @@ def test_m_dp(asdu_type, value, quality, cause, asdu, io, time):
                                        iec104.AsduType.M_ST_TB])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io, time",
-    zip(gen_qualities(3, iec104.MeasurementQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_qualities(3, iec104.MeasurementQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_m_st(asdu_type, value, quality, cause, asdu,
               io, time, transient):
     value = iec104.StepPositionValue(value=value,
@@ -176,11 +176,11 @@ def test_m_st(asdu_type, value, quality, cause, asdu,
                                        iec104.AsduType.M_BO_TB])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io, time",
-    zip(gen_qualities(3, iec104.MeasurementQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_qualities(3, iec104.MeasurementQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_m_bo(asdu_type, value, quality, cause, asdu, io, time):
     value = iec104.BitstringValue(value=value)
     assert_encode_decode(asdu_type, value, quality, cause, asdu,
@@ -193,11 +193,11 @@ def test_m_bo(asdu_type, value, quality, cause, asdu, io, time):
                                        iec104.AsduType.M_ME_TD])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io, time",
-    zip(gen_qualities(3, iec104.MeasurementQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_qualities(3, iec104.MeasurementQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_m_me_normalized(asdu_type, value, quality, cause, asdu,
                          io, time):
     if asdu_type == iec104.AsduType.M_ME_ND:
@@ -213,11 +213,11 @@ def test_m_me_normalized(asdu_type, value, quality, cause, asdu,
                                        iec104.AsduType.M_ME_TE])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io, time",
-    zip(gen_qualities(3, iec104.MeasurementQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_qualities(3, iec104.MeasurementQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_m_me_scaled(asdu_type, value, quality, cause, asdu,
                      io, time):
     value = iec104.ScaledValue(value=value)
@@ -234,11 +234,11 @@ def test_m_me_scaled(asdu_type, value, quality, cause, asdu,
                                        iec104.AsduType.M_ME_TF])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io, time",
-    zip(gen_qualities(3, iec104.MeasurementQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_qualities(3, iec104.MeasurementQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_m_me_floating(asdu_type, value, quality, cause, asdu, io,
                        time):
     value = iec104.FloatingValue(value=value)
@@ -252,11 +252,11 @@ def test_m_me_floating(asdu_type, value, quality, cause, asdu, io,
                                        iec104.AsduType.M_IT_TB])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io, time",
-    zip(gen_qualities(3, iec104.CounterQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_qualities(3, iec104.CounterQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_m_it(asdu_type, value, quality, cause, asdu,
               io, time):
     value = iec104.BinaryCounterValue(value=value)
@@ -269,11 +269,11 @@ def test_m_it(asdu_type, value, quality, cause, asdu,
 @pytest.mark.parametrize("asdu_type", [iec104.AsduType.M_EP_TD])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io, time",
-    zip(gen_qualities(3, iec104.ProtectionQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_qualities(3, iec104.ProtectionQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_protect_value(asdu_type, value, quality, cause, asdu,
                        io, time, elapsed_time):
     assert_encode_decode(asdu_type, value, quality, cause, asdu,
@@ -289,11 +289,11 @@ def test_protect_value(asdu_type, value, quality, cause, asdu,
 @pytest.mark.parametrize("asdu_type", [iec104.AsduType.M_EP_TE])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io, time",
-    zip(gen_qualities(3, iec104.ProtectionQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_qualities(3, iec104.ProtectionQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_protect_start(asdu_type, value, quality, cause, asdu,
                        io, time,
                        duration_time):
@@ -310,11 +310,11 @@ def test_protect_start(asdu_type, value, quality, cause, asdu,
 @pytest.mark.parametrize("asdu_type", [iec104.AsduType.M_EP_TF])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io, time",
-    zip(gen_qualities(3, iec104.ProtectionQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_qualities(3, iec104.ProtectionQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_protect_command(asdu_type, value, quality, cause, asdu,
                          io, time,
                          operating_time):
@@ -331,10 +331,10 @@ def test_protect_command(asdu_type, value, quality, cause, asdu,
                                     [False, True] * 8])
 @pytest.mark.parametrize(
     "quality, cause, asdu, io",
-    zip(gen_qualities(3, iec104.MeasurementQuality),
-        gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_qualities(3, iec104.MeasurementQuality),
+             gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_status_value(value, quality, cause, asdu, io, change):
     value = iec104.StatusValue(
         value=value,
@@ -352,9 +352,9 @@ def test_status_value(value, quality, cause, asdu, io, change):
                                                (False, 31)])
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_cmd_ind(asdu_type, value, cause, asdu, io,
                  select, qualifier):
     assert_encode_decode(asdu_type, value, None, cause, asdu,
@@ -372,10 +372,10 @@ def test_cmd_ind(asdu_type, value, cause, asdu, io,
                                                (False, 31)])
 @pytest.mark.parametrize(
     "cause, asdu, io, time",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_cmd_ind_with_time(asdu_type, value, cause, asdu, io,
                            select, qualifier, time):
     assert_encode_decode(asdu_type, value, None, cause, asdu,
@@ -400,9 +400,9 @@ def test_cmd_ind_with_time(asdu_type, value, cause, asdu, io,
 @pytest.mark.parametrize("select", [True, False])
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_cmd_float(asdu_type, value, cause, asdu, io, select, time):
     assert_encode_decode(asdu_type, value, None, cause, asdu,
                          io, time,
@@ -420,9 +420,9 @@ def test_cmd_float(asdu_type, value, cause, asdu, io, select, time):
 @pytest.mark.parametrize("select", [True, False])
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_cmd_scale(asdu_type, value, time, cause, asdu, io, select):
     assert_encode_decode(asdu_type, value, None, cause, asdu,
                          io, time,
@@ -439,9 +439,9 @@ def test_cmd_scale(asdu_type, value, time, cause, asdu, io, select):
     ])
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_cmd_bitstring(asdu_type, value, time, cause, asdu, io):
     assert_encode_decode(asdu_type, value, None, cause, asdu, io, time)
 
@@ -449,10 +449,10 @@ def test_cmd_bitstring(asdu_type, value, time, cause, asdu, io):
 @pytest.mark.parametrize("counter", [True, False])
 @pytest.mark.parametrize(
     "cause, asdu, io, time",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        gen_times(3)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             gen_times(3))))
 def test_c_ts_ta(cause, asdu, io, time, counter):
     assert_encode_decode(iec104.AsduType.C_TS_TA, None, None, cause, asdu,
                          io, time,
@@ -463,9 +463,9 @@ def test_c_ts_ta(cause, asdu, io, time, counter):
 @pytest.mark.parametrize("cause_ioe", [0, 127])
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_m_ei_na(cause, asdu, io, param_change, cause_ioe):
     assert_encode_decode(iec104.AsduType.M_EI_NA, None, None, cause, asdu,
                          io, None,
@@ -479,9 +479,9 @@ def test_m_ei_na(cause, asdu, io, param_change, cause_ioe):
 @pytest.mark.parametrize("qualifier", [0, 123, 255])
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_c_ic_rp_ac(asdu_type, cause, asdu, io,
                     qualifier):
     assert_encode_decode(asdu_type, None, None, cause, asdu,
@@ -493,9 +493,9 @@ def test_c_ic_rp_ac(asdu_type, cause, asdu, io,
 @pytest.mark.parametrize("freeze", iec104.FreezeCode)
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_c_ci_na(cause, asdu, io, request_ioe, freeze):
     assert_encode_decode(iec104.AsduType.C_CI_NA, None, None, cause, asdu,
                          io, None,
@@ -503,12 +503,12 @@ def test_c_ci_na(cause, asdu, io, request_ioe, freeze):
                                      'freeze': freeze})
 
 
-@pytest.mark.parametrize("time_ioe", gen_times(3))
+@pytest.mark.parametrize("time_ioe", list(gen_times(3)))
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_c_cs_na(cause, asdu, io, time_ioe):
     assert_encode_decode(iec104.AsduType.C_CS_NA, None, None, cause, asdu,
                          io, None,
@@ -526,9 +526,9 @@ def test_c_cs_na(cause, asdu, io, time_ioe):
 @pytest.mark.parametrize("qualifier", [0, 123, 255])
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_p_me_na_nc(asdu_type, value, cause, asdu, io,
                     qualifier):
     assert_encode_decode(asdu_type, value, None, cause, asdu,
@@ -540,9 +540,9 @@ def test_p_me_na_nc(asdu_type, value, cause, asdu, io,
 @pytest.mark.parametrize("qualifier", [0, 123, 255])
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_p_me_nb(value, cause, asdu, io, qualifier):
     value = iec104.ScaledValue(value=value)
     assert_encode_decode(iec104.AsduType.P_ME_NB, value, None, cause, asdu,
@@ -555,9 +555,9 @@ def test_p_me_nb(value, cause, asdu, io, qualifier):
 @pytest.mark.parametrize("ready", [True, False])
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_f_fr_na(cause, asdu, io,
                  file_name, file_length, ready):
     assert_encode_decode(iec104.AsduType.F_FR_NA, None, None, cause, asdu,
@@ -573,9 +573,9 @@ def test_f_fr_na(cause, asdu, io,
 @pytest.mark.parametrize("ready", [True, False])
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_f_sr_na(cause, asdu, io,
                  file_name, section_name, section_length, ready):
     assert_encode_decode(iec104.AsduType.F_SR_NA, None, None, cause, asdu,
@@ -593,9 +593,9 @@ def test_f_sr_na(cause, asdu, io,
 @pytest.mark.parametrize("qualifier", (0, 255))
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_f_sc_af_na(asdu_type, cause, asdu, io,
                     file_name, section_name, qualifier):
     assert_encode_decode(asdu_type, None, None, cause, asdu,
@@ -611,9 +611,9 @@ def test_f_sc_af_na(asdu_type, cause, asdu, io,
 @pytest.mark.parametrize("checksum", (0, 255))
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_f_ls_na(cause, asdu, io,
                  file_name, section_name, last_qualifier, checksum):
     assert_encode_decode(iec104.AsduType.F_LS_NA, None, None, cause, asdu,
@@ -629,9 +629,9 @@ def test_f_ls_na(cause, asdu, io,
 @pytest.mark.parametrize("segment", (b'\xab\x12', b''))
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_f_sg_na(cause, asdu, io,
                  file_name, section_name, segment):
     assert_encode_decode(iec104.AsduType.F_SG_NA, None, None, cause, asdu,
@@ -646,12 +646,12 @@ def test_f_sg_na(cause, asdu, io,
 @pytest.mark.parametrize("more_follows, is_directory, transfer_active", [
     (True, True, True),
     (False, False, False)])
-@pytest.mark.parametrize("creation_time", gen_times(3))
+@pytest.mark.parametrize("creation_time", list(gen_times(3)))
 @pytest.mark.parametrize(
     "cause, asdu, io",
-    zip(gen_causes(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215)))
+    list(zip(gen_causes(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215))))
 def test_f_dr_ta(cause, asdu, io,
                  file_name, file_length, more_follows, is_directory,
                  transfer_active, creation_time):

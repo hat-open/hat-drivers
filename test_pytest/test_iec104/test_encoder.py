@@ -174,15 +174,15 @@ def assert_encode_decode(msgs, assert_msg=assert_msg_default):
         ])
 @pytest.mark.parametrize(
     "is_test, time, asdu, io, orig, cause",
-    zip((True, False, True, False),
-        (*gen_times(3), None),
-        (0, 255, 65535, 123),
-        (255, 65535, 16777215, 123),
-        (1, 123, 255, 13),
-        (iec104.DataResCause.SPONTANEOUS,
-         iec104.DataResCause.INTERROGATED_STATION,
-         iec104.DataResCause.REMOTE_COMMAND,
-         iec104.DataResCause.LOCAL_COMMAND)))
+    list(zip((True, False, True, False),
+             (*gen_times(3), None),
+             (0, 255, 65535, 123),
+             (255, 65535, 16777215, 123),
+             (1, 123, 255, 13),
+             (iec104.DataResCause.SPONTANEOUS,
+              iec104.DataResCause.INTERROGATED_STATION,
+              iec104.DataResCause.REMOTE_COMMAND,
+              iec104.DataResCause.LOCAL_COMMAND))))
 def test_data(is_test, time, asdu, io, orig, cause, data):
     if isinstance(data, iec104.StatusData):
         time = None
@@ -249,14 +249,14 @@ def test_data(is_test, time, asdu, io, orig, cause, data):
         ])
 @pytest.mark.parametrize(
     "is_test, time, asdu, io, orig, cause",
-    zip((True, False, True),
-        gen_times(3),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        (1, 123, 255),
-        (iec104.DataResCause.BACKGROUND_SCAN,
-         iec104.DataResCause.REMOTE_COMMAND,
-         iec104.DataResCause.INTERROGATED_COUNTER03)))
+    list(zip((True, False, True),
+             gen_times(3),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             (1, 123, 255),
+             (iec104.DataResCause.BACKGROUND_SCAN,
+              iec104.DataResCause.REMOTE_COMMAND,
+              iec104.DataResCause.INTERROGATED_COUNTER03))))
 def test_protection_data(is_test, time, asdu, io, orig, cause, data):
     msg = iec104.DataMsg(
             is_test=is_test,
@@ -299,15 +299,15 @@ def test_protection_data(is_test, time, asdu, io, orig, cause, data):
         ])
 @pytest.mark.parametrize(
     "is_test, asdu, io, orig, is_neg_conf, time, cause",
-    zip((True, False, True),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        (1, 123, 255),
-        (True, False, True),
-        (*gen_times(2), None),
-        (iec104.CommandReqCause.ACTIVATION,
-         iec104.CommandReqCause.DEACTIVATION,
-         iec104.CommandResCause.ACTIVATION_CONFIRMATION)))
+    list(zip((True, False, True),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             (1, 123, 255),
+             (True, False, True),
+             (*gen_times(2), None),
+             (iec104.CommandReqCause.ACTIVATION,
+              iec104.CommandReqCause.DEACTIVATION,
+              iec104.CommandResCause.ACTIVATION_CONFIRMATION))))
 def test_cmd(is_test, asdu, io, orig, is_neg_conf, time, command, cause):
     msg = iec104.CommandMsg(
             is_test=is_test,
@@ -329,12 +329,12 @@ def test_cmd(is_test, asdu, io, orig, is_neg_conf, time, command, cause):
                                           False))
 @pytest.mark.parametrize(
     "is_test, asdu, orig, cause",
-    zip((True, False, True),
-        (0, 255, 65535),
-        (1, 123, 255),
-        (iec104.InitializationResCause.LOCAL_POWER,
-         iec104.InitializationResCause.LOCAL_RESET,
-         iec104.InitializationResCause.REMOTE_RESET)))
+    list(zip((True, False, True),
+             (0, 255, 65535),
+             (1, 123, 255),
+             (iec104.InitializationResCause.LOCAL_POWER,
+              iec104.InitializationResCause.LOCAL_RESET,
+              iec104.InitializationResCause.REMOTE_RESET))))
 def test_init(is_test, asdu, orig, cause, param_change):
     msg = iec104.InitializationMsg(
         is_test=is_test,
@@ -350,13 +350,13 @@ def test_init(is_test, asdu, orig, cause, param_change):
                                  255))
 @pytest.mark.parametrize(
     "is_test, asdu, orig, is_negative_confirm, cause",
-    zip((True, False, True),
-        (0, 255, 65535),
-        (1, 123, 255),
-        (False, True, False),
-        (iec104.CommandReqCause.ACTIVATION,
-         iec104.CommandReqCause.DEACTIVATION,
-         iec104.CommandResCause.ACTIVATION_TERMINATION)))
+    list(zip((True, False, True),
+             (0, 255, 65535),
+             (1, 123, 255),
+             (False, True, False),
+             (iec104.CommandReqCause.ACTIVATION,
+              iec104.CommandReqCause.DEACTIVATION,
+              iec104.CommandResCause.ACTIVATION_TERMINATION))))
 def test_interrogate(is_test, asdu, orig, is_negative_confirm, cause, req):
     msg = iec104.InterrogationMsg(
         is_test=is_test,
@@ -373,13 +373,13 @@ def test_interrogate(is_test, asdu, orig, is_negative_confirm, cause, req):
 @pytest.mark.parametrize("freeze", iec104.FreezeCode)
 @pytest.mark.parametrize(
     "is_test, asdu, orig, is_negative_confirm, cause",
-    zip((True, False, True),
-        (0, 255, 65535),
-        (1, 123, 255),
-        (False, True, False),
-        (iec104.CommandReqCause.ACTIVATION,
-         iec104.CommandResCause.UNKNOWN_TYPE,
-         iec104.CommandResCause.UNKNOWN_ASDU_ADDRESS)))
+    list(zip((True, False, True),
+             (0, 255, 65535),
+             (1, 123, 255),
+             (False, True, False),
+             (iec104.CommandReqCause.ACTIVATION,
+              iec104.CommandResCause.UNKNOWN_TYPE,
+              iec104.CommandResCause.UNKNOWN_ASDU_ADDRESS))))
 def test_cnt_interrogate(is_test, asdu, orig, is_negative_confirm, cause, req,
                          freeze):
     msg = iec104.CounterInterrogationMsg(
@@ -398,10 +398,10 @@ def test_cnt_interrogate(is_test, asdu, orig, is_negative_confirm, cause, req,
                                    *iec104.ReadResCause))
 @pytest.mark.parametrize(
     "is_test, asdu, io, orig",
-    zip((True, False, True),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        (1, 123, 255)))
+    list(zip((True, False, True),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             (1, 123, 255))))
 def test_read(is_test, asdu, io, orig, cause):
     msg = iec104.ReadMsg(
         is_test=is_test,
@@ -417,11 +417,11 @@ def test_read(is_test, asdu, io, orig, cause):
                                    *iec104.ClockSyncResCause))
 @pytest.mark.parametrize(
     "is_test, asdu, orig, time, is_neg_conf",
-    zip((True, False, True),
-        (0, 255, 65535),
-        (1, 123, 255),
-        gen_times(3),
-        (True, False, True)))
+    list(zip((True, False, True),
+             (0, 255, 65535),
+             (1, 123, 255),
+             gen_times(3),
+             (True, False, True))))
 def test_clock_sync(is_test, asdu, orig, time, cause, is_neg_conf):
     msg = iec104.ClockSyncMsg(
         is_test=is_test,
@@ -438,11 +438,11 @@ def test_clock_sync(is_test, asdu, orig, time, cause, is_neg_conf):
                                    *iec104.ActivationResCause))
 @pytest.mark.parametrize(
     "is_test, asdu, orig, counter, time",
-    zip((True, False, True),
-        (0, 255, 65535),
-        (1, 123, 255),
-        (0, 1234, 65535),
-        gen_times(3)))
+    list(zip((True, False, True),
+             (0, 255, 65535),
+             (1, 123, 255),
+             (0, 1234, 65535),
+             gen_times(3))))
 def test_test(is_test, asdu, orig, counter, time, cause):
     msg = iec104.TestMsg(
         is_test=is_test,
@@ -459,10 +459,10 @@ def test_test(is_test, asdu, orig, counter, time, cause):
                                    *iec104.ActivationResCause))
 @pytest.mark.parametrize(
     "is_test, asdu, orig, qualifier",
-    zip((True, False, True),
-        (0, 255, 65535),
-        (1, 123, 255),
-        (0, 123, 255)))
+    list(zip((True, False, True),
+             (0, 255, 65535),
+             (1, 123, 255),
+             (0, 123, 255))))
 def test_reset(is_test, asdu, orig, qualifier, cause):
     msg = iec104.ResetMsg(
         is_test=is_test,
@@ -495,10 +495,10 @@ def test_reset(is_test, asdu, orig, qualifier, cause):
     ))
 @pytest.mark.parametrize(
     "is_test, asdu, io, orig",
-    zip((True, False, True),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        (1, 123, 255)))
+    list(zip((True, False, True),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             (1, 123, 255))))
 def test_prameter(is_test, asdu, io, orig, parameter, cause):
     msg = iec104.ParameterMsg(
         is_test=is_test,
@@ -519,11 +519,11 @@ def test_prameter(is_test, asdu, io, orig, parameter, cause):
     *iec104.ParameterActivationResCause))
 @pytest.mark.parametrize(
     "is_test, asdu, io, orig, qualifier",
-    zip((True, False, True),
-        (0, 255, 65535),
-        (255, 65535, 16777215),
-        (1, 123, 255),
-        (0, 123, 255)))
+    list(zip((True, False, True),
+             (0, 255, 65535),
+             (255, 65535, 16777215),
+             (1, 123, 255),
+             (0, 123, 255))))
 def test_prameter_act(is_test, asdu, io, orig, qualifier, cause):
     msg = iec104.ParameterActivationMsg(
         is_test=is_test,
