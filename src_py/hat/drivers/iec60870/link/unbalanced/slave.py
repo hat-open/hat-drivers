@@ -13,7 +13,7 @@ from hat.drivers.iec60870.link import logger
 
 mlog: logging.Logger = logging.getLogger(__name__)
 
-PollClass2Cb: typing.TypeAlias = aio.AsyncCallable[common.Connection,
+PollClass2Cb: typing.TypeAlias = aio.AsyncCallable[[common.Connection],
                                                    util.Bytes | None]
 
 
