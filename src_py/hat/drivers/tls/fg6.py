@@ -207,7 +207,7 @@ def decode(data_type: DataType, data: util.Bytes) -> Data:
         return fg254.decode(fg254.DataType.TIME_STAMP, data)
 
     if data_type == DataType.OPERATING_PARAMETERS:
-        acquisition_period_length= (data[1] << 8) | data[0]
+        acquisition_period_length = (data[1] << 8) | data[0]
         transmission_procedure = TransmissionProcedure(data[2])
 
         return OperatingParametersData(
