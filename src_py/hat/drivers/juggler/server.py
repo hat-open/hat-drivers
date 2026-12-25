@@ -58,7 +58,9 @@ async def listen(addr: net.StreamAddress,
     """Create listening server
 
     Each time server receives new incoming juggler connection, `connection_cb`
-    is called with newly created connection.
+    is called with newly created connection. For new connections,
+    `connection_cb` is always called prior to first `request_cb` associated
+    with same connection.
 
     For each connection, when server receives `request` message, `request_cb`
     is called with associated connection, request name and request data.
@@ -290,7 +292,6 @@ class Server(aio.Resource):
 
         conn._transport = Transport(
             ws=conn._ws,
-            msg_cb=conn._on_msg,
             send_queue_size=self._send_queue_size,
             receive_queue_size=self._receive_queue_size,
             max_segment_size=self._max_segment_size,
@@ -308,6 +309,8 @@ class Server(aio.Resource):
         if self._connection_cb:
             conn.async_group.spawn(_call_connection_cb, self._connection_cb,
                                    conn)
+
+        conn.async_group.spawn(conn._receive_loop)
 
         return conn
 
@@ -390,19 +393,33 @@ class Connection(aio.Resource):
                                     'name': name,
                                     'data': data})
 
-    async def _on_msg(self, msg):
-        if msg['type'] != 'request':
-            raise Exception("invalid message type")
+    async def _receive_loop(self):
+        try:
+            while True:
+                msg = await self._transport.receive()
 
-        if self._request_semaphore is None:
-            await self._process_request(msg)
-            return
+                if msg['type'] != 'request':
+                    raise Exception("invalid message type")
 
-        await self._request_semaphore.acquire()
-        if not self.is_open:
-            return
+                if self._request_semaphore is None:
+                    await self._process_request(msg)
+                    continue
 
-        self.async_group.spawn(self._process_parallel_request, msg)
+                await self._request_semaphore.acquire()
+                if not self.is_open:
+                    break
+
+                self.async_group.spawn(self._process_parallel_request, msg)
+
+        except ConnectionError:
+            pass
+
+        except Exception as e:
+            mlog.error("receive loop error (remote %r): %s",
+                       self._remote, e, exc_info=e)
+
+        finally:
+            self.close()
 
     async def _process_parallel_request(self, req):
         try:

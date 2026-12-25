@@ -105,7 +105,6 @@ async def connect(addr: net.StreamAddress,
         raise
 
     client._transport = Transport(ws=ws,
-                                  msg_cb=client._on_msg,
                                   send_queue_size=send_queue_size,
                                   receive_queue_size=receive_queue_size,
                                   max_segment_size=max_segment_size,
@@ -115,8 +114,7 @@ async def connect(addr: net.StreamAddress,
                                   remote=remote)
 
     client.async_group.spawn(aio.call_on_cancel, client._on_close)
-    client.async_group.spawn(aio.call_on_done,
-                             client._transport.wait_closing(), client.close)
+    client.async_group.spawn(client._receive_loop)
 
     return client
 
@@ -181,7 +179,22 @@ class Client(aio.Resource):
         await self._transport.async_close()
         await self._session.close()
 
-    async def _on_msg(self, msg):
+    async def _receive_loop(self):
+        try:
+            while True:
+                msg = await self._transport.receive()
+                await self._process_msg(msg)
+
+        except ConnectionError:
+            pass
+
+        except Exception as e:
+            mlog.error("receive loop error: %s", e, exc_info=e)
+
+        finally:
+            self.close()
+
+    async def _process_msg(self, msg):
         if msg['type'] == 'response':
             res_future = self._res_futures.get(msg['id'])
             if not res_future or res_future.done():

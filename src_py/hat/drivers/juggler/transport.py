@@ -20,16 +20,12 @@ WebSocket: typing.TypeAlias = (aiohttp.web.WebSocketResponse |
 Msg: typing.TypeAlias = json.Data
 """Message"""
 
-MsgCb: typing.TypeAlias = aio.AsyncCallable[[Msg], None]
-"""Message callback"""
-
 
 class Transport(aio.Resource):
     """Transport connection"""
 
     def __init__(self,
                  ws: WebSocket,
-                 msg_cb: MsgCb,
                  send_queue_size: int,
                  receive_queue_size: int,
                  max_segment_size: int,
@@ -38,7 +34,6 @@ class Transport(aio.Resource):
                  ping_timeout: float,
                  remote: str):
         self._ws = ws
-        self._msg_cb = msg_cb
         self._max_segment_size = max_segment_size
         self._max_message_size = max_message_size
         self._ping_delay = ping_delay
@@ -52,7 +47,6 @@ class Transport(aio.Resource):
 
         self.async_group.spawn(aio.call_on_cancel, self._ws.close)
 
-        self.async_group.spawn(self._msg_loop)
         self.async_group.spawn(self._receive_loop)
         self.async_group.spawn(self._send_loop)
         self.async_group.spawn(self._ping_loop)
@@ -84,22 +78,13 @@ class Transport(aio.Resource):
 
         await future
 
-    async def _msg_loop(self):
+    async def receive(self) -> Msg:
+        """Receive message"""
         try:
-            while True:
-                msg = await self._receive_queue.get()
-
-                await aio.call(self._msg_cb, msg)
+            return await self._receive_queue.get()
 
         except aio.QueueClosedError:
-            pass
-
-        except Exception as e:
-            mlog.error("msg loop error (remote %r): %s",
-                       self._remote, e, exc_info=e)
-
-        finally:
-            self.close()
+            raise ConnectionError()
 
     async def _receive_loop(self):
         try:
@@ -153,11 +138,9 @@ class Transport(aio.Resource):
         except Exception as e:
             mlog.error("receive loop error (remote %r): %s",
                        self._remote, e, exc_info=e)
-            self.close()
 
         finally:
-            # self.close() is delegated to msg loop - allows additional
-            # message processing
+            self.close()
             self._receive_queue.close()
 
     async def _send_loop(self):

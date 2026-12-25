@@ -4,7 +4,8 @@ import logging.config
 
 from hat import aio
 
-from hat import juggler
+from hat.drivers import juggler
+from hat.drivers import net
 
 
 mlog = logging.getLogger('server')
@@ -38,7 +39,7 @@ async def async_main():
         mlog.info('server closed')
 
     mlog.info('creating server')
-    srv = await juggler.listen(juggler.TcpAddress('127.0.0.1', 1234))
+    srv = await juggler.listen(net.TcpAddress('127.0.0.1', 1234))
     mlog.info('server created')
 
     try:

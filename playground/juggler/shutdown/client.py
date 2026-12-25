@@ -4,7 +4,8 @@ import logging.config
 
 from hat import aio
 
-from hat import juggler
+from hat.drivers import juggler
+from hat.drivers import net
 
 
 mlog = logging.getLogger('client')
@@ -38,7 +39,7 @@ async def async_main():
         mlog.info('disconnected')
 
     mlog.info('connecting')
-    client = await juggler.connect(juggler.TcpAddress('127.0.0.1', 1234))
+    client = await juggler.connect(net.TcpAddress('127.0.0.1', 1234))
     mlog.info('connected')
 
     try:
